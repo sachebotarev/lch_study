@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lch-study"
+version = "0.1.0"
+description = "A small LangChain study project with a modern Python package layout."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.116.1",
+    "langchain>=1.2.15",
+    "langchain-openai>=1.1.16",
+    "python-dotenv>=1.2.2",
+    "uvicorn>=0.35.0",
+]
+
+[project.scripts]
+lch-study = "lch_study.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lch_study"]
